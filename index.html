@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kvng Dami Is on grove</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #ffe6f0; /* soft pastel background */
+    margin: 0;
+    overflow-x: hidden;
+    color: #333;
+    text-align: center;
+  }
+  .container {
+    position: relative;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 70%;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #ff9ae1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #b06cff;
+  }
+  video {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+  .message {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 15px;
+    color: #333;
+    text-align: left;
+  }
+  .note {
+    position: absolute;
+    background: rgba(255, 182, 193, 0.85);
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+</style>
+</head>
+<body><div class="container" id="namePrompt">
+  <h1>Enter Your Nameee👀</h1>
+  <input type="text" id="nameInput" placeholder="Type your name...">
+  <br>
+  <button onclick="enterSite()">Enter</button>
+</div><div class="container" id="mainContent" style="display:none;">
+  <h1>Hey Babyyyy</h1>
+  <p>How are you joor</p>
+  <video controls autoplay loop muted>
+    <source src="https://files.catbox.moe/guv0j2.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="message">
+    Baby… I want you to know that you are never alone, not for a second. Every beat of my heart, every thought I have, is with you. Even when life feels heavy, even when the world seems too much, I am right here holding you, loving you, keeping you safe.  
+    Lean on me. Smile with me. Let every memory we’ve made be a warm light guiding you through any dark moment. Your heart is my heart, your joy is my joy. I love you endlessly, and no distance or time can change that.  
+    Remember, every floating note you see is a little piece of my love, just for you. Click them if you want a tiny reminder of how much you mean to me.
+  </div>
+</div><script>
+// Floating messages array
+const notes = [
+  "You are my sunshineee",
+  "I love you more every dayyy",
+  "You’re my safe place🥹",
+  "Every memory with you is magic fr",
+  "I’m here for you always",
+  "Your smile lights up my world",
+  "DALA!!!"
+];
+
+function enterSite() {
+  document.getElementById('namePrompt').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'block';
+  createFloatingNotes();
+}
+
+// Floating clickable notes
+function createFloatingNotes() {
+  setInterval(() => {
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.innerText = notes[Math.floor(Math.random() * notes.length)];
+    note.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+    note.style.top = window.innerHeight + 'px';
+    document.body.appendChild(note);
+    let top = window.innerHeight;
+    const speed = 1 + Math.random() * 2;
+    const interval = setInterval(() => {
+      top -= speed;
+      note.style.top = top + 'px';
+      if(top < -50) {
+        note.remove();
+        clearInterval(interval);
+      }
+    }, 25);
+    note.onclick = () => {
+      alert(note.innerText);
+    }
+  }, 2000);
+}
+</script></body>
+</html>
